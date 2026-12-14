@@ -14,7 +14,7 @@ import { ProductArt } from './ProductArt';
  * corner (`iconAdd`). Pass `showcase={false}` or `iconAdd={false}` to opt a card out (a tall tile, price first, and
  * a full Add to bag button).
  */
-export function ProductCard({ listing, priority = false, headingLevel: Heading = 'h3', showcase = true, iconAdd = true }: { listing: Listing; priority?: boolean; headingLevel?: 'h2' | 'h3'; showcase?: boolean; iconAdd?: boolean }) {
+export function ProductCard({ listing, priority = false, headingLevel: Heading = 'h3', showcase = true, iconAdd = true, imageSizes }: { listing: Listing; priority?: boolean; headingLevel?: 'h2' | 'h3'; showcase?: boolean; iconAdd?: boolean; imageSizes?: string }) {
   const { product, variant } = listing;
   const onOffer = variant.mrpPaise > variant.pricePaise;
   const soldOut = variant.stockStatus === 'out_of_stock';
@@ -27,7 +27,7 @@ export function ProductCard({ listing, priority = false, headingLevel: Heading =
       <Link href={href} tabIndex={-1} aria-hidden className={`relative block w-full overflow-hidden bg-surface ${showcase ? 'aspect-square' : 'aspect-[4/5]'}`}>
         {photo ? (
           // The showcase's square tile is shown at its own width; the tall tile crops the sides of a 4:3 photo, so it needs about 1.7 times that.
-          <Image src={photo.src} alt={`${product.name} ${product.concentration} ${variant.sizeMl} ml bottle`} fill sizes={showcase ? '(min-width: 1024px) 27vw, (min-width: 640px) 31vw, 48vw' : '(min-width: 1024px) 42vw, (min-width: 640px) 56vw, 85vw'} quality={85} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} className={`h-full w-full object-cover transition-transform duration-[900ms] ease-out ${hoverPhoto ? '' : 'group-hover:scale-[1.03]'}`} />
+          <Image src={photo.src} alt={`${product.name} ${product.concentration} ${variant.sizeMl} ml bottle`} fill sizes={imageSizes ?? (showcase ? '(min-width: 1024px) 27vw, (min-width: 640px) 31vw, 48vw' : '(min-width: 1024px) 42vw, (min-width: 640px) 56vw, 85vw')} quality={85} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} className={`h-full w-full object-cover transition-transform duration-[900ms] ease-out ${hoverPhoto ? '' : 'group-hover:scale-[1.03]'}`} />
         ) : (
           <ProductArt art={artFor(product.slug)} name={product.name} className="h-full w-full" />
         )}
