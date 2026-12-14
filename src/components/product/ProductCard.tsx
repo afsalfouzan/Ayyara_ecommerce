@@ -9,7 +9,7 @@ import { ProductArt } from './ProductArt';
 /**
  * Product card used across the shop. The photo does the work, then the name, one quiet line for type and size, and
  * the price. It fills its grid column, so the grid decides its size.
- * Every perfume card, on every screen, looks the same: a square photo that swaps to the perfume's second photo on
+ * Every perfume card looks the same: a 3:4 photo (upload at 1080 × 1440) that scales with the card and swaps to the perfume's second photo on
  * hover (`showcase`), the MRP struck through before the price, and Add to bag as a round bag icon on the photo's
  * corner (`iconAdd`). Pass `showcase={false}` or `iconAdd={false}` to opt a card out (a tall tile, price first, and
  * a full Add to bag button).
@@ -24,7 +24,7 @@ export function ProductCard({ listing, priority = false, headingLevel: Heading =
   return (
     <article className="group flex h-full flex-col">
       <div className="relative">
-      <Link href={href} tabIndex={-1} aria-hidden className={`relative block w-full overflow-hidden bg-surface ${showcase ? 'aspect-square' : 'aspect-[4/5]'}`}>
+      <Link href={href} tabIndex={-1} aria-hidden className={`relative block w-full overflow-hidden bg-surface ${showcase ? 'aspect-[3/4]' : 'aspect-[4/5]'}`}>
         {photo ? (
           // The showcase's square tile is shown at its own width; the tall tile crops the sides of a 4:3 photo, so it needs about 1.7 times that.
           <Image src={photo.src} alt={`${product.name} ${product.concentration} ${variant.sizeMl} ml bottle`} fill sizes={imageSizes ?? (showcase ? '(min-width: 1024px) 27vw, (min-width: 640px) 31vw, 48vw' : '(min-width: 1024px) 42vw, (min-width: 640px) 56vw, 85vw')} quality={85} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} className={`h-full w-full object-cover transition-transform duration-[900ms] ease-out ${hoverPhoto ? '' : 'group-hover:scale-[1.03]'}`} />
