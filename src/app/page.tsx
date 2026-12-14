@@ -154,7 +154,7 @@ export default async function HomePage() {
           ) : (
             <BestSellerSlider data-reveal style={{ '--reveal-delay': '150ms' } as CSSProperties} className="mt-8 md:mt-12">
               {bestSellers.map((listing) => (
-                <ProductCard key={listing.variant.id} listing={listing} />
+                <ProductCard key={listing.variant.id} listing={listing} imageSizes="(min-width: 1024px) 27vw, (min-width: 640px) 31vw, 78vw" />
               ))}
             </BestSellerSlider>
           )}
